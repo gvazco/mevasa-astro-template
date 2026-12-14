@@ -1,0 +1,1 @@
+import{n as e,t}from"./preload-helper.DI2Hr7T4.js";var n=new e({gallery:`#gallery`,children:`a`,pswpModule:()=>t(()=>import(`./photoswipe.esm.D8hKJaD8.js`),[])});n.init(),document.addEventListener(`astro:after-swap`,function(){n.init()});

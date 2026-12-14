@@ -1,9 +1,9 @@
-import { t as __exportAll } from "./chunks/rolldown-runtime_D8jQpDG7.mjs";
-import { A as getSetCookiesFromResponse, B as setRenderOptions, C as getI18n, D as getLogger, E as validateAndDecodePathname, F as getUsedFeatures, H as manifest, I as markFeatureUsed, L as createCrossOriginForbiddenResponse, N as ALL_FETCH_FEATURES, O as getResolvedLogger, P as FetchFeatures, R as isForbiddenCrossOriginRequest, S as finalizeI18n, T as getEnvironment, V as getAmbientManifest, _ as matchAllRoutes, a as FetchState, b as handlePages, c as renderErrorFromState, d as validateForwardedHeaders, f as validateHost, g as getRouteTable, h as provideCache, k as getDefaultStatusCode, l as renderErrorPage, m as handleCache, n as getActionContext, o as computePathnameFromDomain, p as provideSession, r as serializeActionResult, s as handleMiddleware, u as getFirstForwardedValue, v as matchRoute, w as getRouteGenerator, x as prepareResponse, y as updateRouteTable, z as getRenderOptions } from "./chunks/server_zsgnQvm-.mjs";
-import { c as clientAddressSymbol, n as ASTRO_ERROR_HEADER, o as REROUTABLE_STATUS_CODES, u as nodeRequestAbortControllerCleanupSymbol } from "./chunks/server_DidpFoBq.mjs";
-import { K as LocalsNotAnObject, _ as removeTrailingForwardSlash, c as hasFileExtension, l as isInternalPath, o as collapseDuplicateTrailingSlashes, p as prependForwardSlash$1, r as appendForwardSlash, x as AstroError, y as stripRequestBase } from "./chunks/remote_BDgnQ4b8.mjs";
-import { D as isRoute3xx, n as AstroIntegrationLogger } from "./chunks/console_Wxr6KIb-.mjs";
+import { t as __exportAll } from "./chunks/rolldown-runtime_D3KUYPsf.mjs";
+import { A as getSetCookiesFromResponse, B as setRenderOptions, C as getI18n, D as getLogger, E as validateAndDecodePathname, F as getUsedFeatures, H as manifest, I as markFeatureUsed, L as createCrossOriginForbiddenResponse, N as ALL_FETCH_FEATURES, O as getResolvedLogger, P as FetchFeatures, R as isForbiddenCrossOriginRequest, S as finalizeI18n, T as getEnvironment, V as getAmbientManifest, _ as matchAllRoutes, a as FetchState, b as handlePages, c as renderErrorFromState, d as validateForwardedHeaders, f as validateHost, g as getRouteTable, h as provideCache, k as getDefaultStatusCode, l as renderErrorPage, m as handleCache, n as getActionContext, o as computePathnameFromDomain, p as provideSession, r as serializeActionResult, s as handleMiddleware, u as getFirstForwardedValue, v as matchRoute, w as getRouteGenerator, x as prepareResponse, y as updateRouteTable, z as getRenderOptions } from "./chunks/server_B4f_UDTt.mjs";
+import { c as clientAddressSymbol, n as ASTRO_ERROR_HEADER, o as REROUTABLE_STATUS_CODES, u as nodeRequestAbortControllerCleanupSymbol } from "./chunks/server_f3zCLX0j.mjs";
+import { K as LocalsNotAnObject, _ as removeTrailingForwardSlash, c as hasFileExtension, l as isInternalPath, o as collapseDuplicateTrailingSlashes, p as prependForwardSlash$1, r as appendForwardSlash, x as AstroError, y as stripRequestBase } from "./chunks/remote_D08uuBBw.mjs";
 import { escape } from "html-escaper";
+import { k as isRoute3xx, n as AstroIntegrationLogger } from "./chunks/console_BfJ9G7PG.mjs";
 import { AsyncLocalStorage } from "node:async_hooks";
 import fs, { createReadStream } from "node:fs";
 import path from "node:path";
@@ -12,7 +12,6 @@ import { Http2ServerResponse } from "node:http2";
 import url from "node:url";
 import http from "node:http";
 import https from "node:https";
-import enableDestroy from "server-destroy";
 import os from "node:os";
 import send from "send";
 // node_modules/astro/dist/core/routing/invalid-encoding.js
@@ -565,7 +564,7 @@ var BaseApp = class BaseApp {
 	* External subclasses can override this to customize error rendering.
 	*/
 	createErrorHandler() {
-		return { renderError: (request, options) => renderErrorPage(this.manifest, request, options) };
+		return { renderError: (request, options) => renderErrorPage(this.manifest, request, options, this.resolveStreaming()) };
 	}
 	/**
 	* Resets the cached adapter logger so it picks up a new logger instance.
@@ -788,9 +787,9 @@ var _virtual_astro_node_config_exports = /* @__PURE__ */ __exportAll({
 });
 var mode = "standalone";
 var port = 4321;
-var client = "file:///home/gustavovazco/Documentos/GitHub/mevasa-astro-template/dist/client/";
-var server = "file:///home/gustavovazco/Documentos/GitHub/mevasa-astro-template/dist/server/";
-var bodySizeLimit = 1073741824;
+var client = "../client";
+var server = "server";
+var bodySizeLimit = 0x40000000;
 // node_modules/astro/dist/core/app/createOutgoingHttpHeaders.js
 /**
 * Takes in a nullable WebAPI Headers object and produces a NodeJS OutgoingHttpHeaders object suitable for usage
@@ -1039,13 +1038,12 @@ function getRequestSocket(req) {
 * It throws an error if it can't find the directory while walking the parent directories.
 */
 function resolveClientDir(options) {
-	const clientURLRaw = new URL(options.client);
-	const serverURLRaw = new URL(options.server);
-	const rel = path.relative(url.fileURLToPath(serverURLRaw), url.fileURLToPath(clientURLRaw));
-	const serverFolder = path.basename(options.server);
+	const rel = options.client;
+	const serverFolder = options.server;
+	const normalizedServerFolder = serverFolder.replace(/\/+$/, "");
 	let serverEntryFolderURL = path.dirname(import.meta.url);
 	let previous = "";
-	while (!serverEntryFolderURL.endsWith(serverFolder)) {
+	while (!serverEntryFolderURL.endsWith(normalizedServerFolder)) {
 		if (serverEntryFolderURL === previous) throw new Error(`[@astrojs/node] Could not find the server directory "${serverFolder}" by walking up from "${import.meta.url}". This can happen when the server entry point is bundled into a single file (e.g. with a bundler) so that import.meta.url no longer contains the original "${serverFolder}" path segment. When bundling the server entry, make sure the output path contains a "${serverFolder}" directory segment, or avoid bundling the server entry entirely.`);
 		previous = serverEntryFolderURL;
 		serverEntryFolderURL = path.dirname(serverEntryFolderURL);
@@ -1170,6 +1168,7 @@ function createAppHandler(app, options) {
 			}, async () => {
 				await writeResponse(await app.render(request, {
 					addCookieHeader: true,
+					locals,
 					prerenderedErrorPageFetch
 				}), res);
 			});
@@ -1221,9 +1220,9 @@ function getNetworkAddress(protocol = "http", hostname, port, base) {
 // node_modules/@astrojs/node/dist/serve-static.js
 /**
 * Resolves a URL path to a filesystem path within the client directory,
-* and checks whether it is a directory.
+* and checks whether it is a directory or a regular file.
 *
-* Returns `isDirectory: false` if the resolved path escapes the client root
+* Returns `isDirectory: false` and `isFile: false` if the resolved path escapes the client root
 * (e.g. via `..` path traversal segments).
 */
 function resolveStaticPath(client, urlPath) {
@@ -1232,15 +1231,20 @@ function resolveStaticPath(client, urlPath) {
 	const resolvedClient = path.resolve(client);
 	if (resolved !== resolvedClient && !resolved.startsWith(resolvedClient + path.sep)) return {
 		filePath: resolved,
-		isDirectory: false
+		isDirectory: false,
+		isFile: false
 	};
 	let isDirectory = false;
+	let isFile = false;
 	try {
-		isDirectory = fs.lstatSync(filePath).isDirectory();
+		const stat = fs.lstatSync(filePath);
+		isDirectory = stat.isDirectory();
+		isFile = stat.isFile();
 	} catch {}
 	return {
 		filePath: resolved,
-		isDirectory
+		isDirectory,
+		isFile
 	};
 }
 /**
@@ -1265,7 +1269,7 @@ function createStaticHandler(app, options, headersMap) {
 			try {
 				fsPath = decodeURI(fsPath);
 			} catch {}
-			const { isDirectory } = resolveStaticPath(client, fsPath);
+			const { isDirectory, isFile } = resolveStaticPath(client, fsPath);
 			const hasSlash = urlPath.endsWith("/");
 			let pathname = urlPath;
 			if (headersMap && headersMap.length > 0) {
@@ -1275,15 +1279,19 @@ function createStaticHandler(app, options, headersMap) {
 				});
 				const routeData = app.match(request, true);
 				getAbortControllerCleanup(req)?.();
-				if (routeData && routeData.prerender) {
-					const baselessPathname = prependForwardSlash(app.removeBase(urlPath));
-					const matchedRoute = headersMap.find((header) => header.pathname.includes(baselessPathname));
+				const baselessPathname = prependForwardSlash(removeTrailingForwardSlash(app.removeBase(urlPath)));
+				let headersPathname;
+				if (routeData) {
+					if (routeData.prerender) headersPathname = baselessPathname;
+				} else if (isFile && baselessPathname.endsWith(".html")) headersPathname = htmlFileToRoutePathname(baselessPathname);
+				if (headersPathname !== void 0) {
+					const matchedRoute = headersMap.find((header) => prependForwardSlash(removeTrailingForwardSlash(header.pathname)) === headersPathname);
 					if (matchedRoute) for (const header of matchedRoute.headers) res.setHeader(header.key, header.value);
 				}
 			}
 			switch (app.manifest.trailingSlash) {
 				case "never":
-					if (isDirectory && urlPath !== "/" && hasSlash) {
+					if (isDirectory && urlPath !== "/" && hasSlash && !isSchemeRelativePath(urlPath)) {
 						pathname = urlPath.slice(0, -1) + (urlQuery ? "?" + urlQuery : "");
 						res.statusCode = 301;
 						res.setHeader("Location", pathname);
@@ -1329,8 +1337,24 @@ function createStaticHandler(app, options, headersMap) {
 		} else ssr();
 	};
 }
+/**
+* Maps the path of a prerendered `.html` output file to the route pathname it was
+* built from: `/index.html` → `/`, `/docs/index.html` → `/docs`, `/docs.html` → `/docs`.
+*/
+function htmlFileToRoutePathname(pth) {
+	return prependForwardSlash(pth.endsWith("/index.html") ? pth.slice(0, -11) : pth.slice(0, -5));
+}
 function prependForwardSlash(pth) {
 	return pth.startsWith("/") ? pth : "/" + pth;
+}
+/**
+* Whether a path is scheme-relative. Browsers fold backslashes to forward
+* slashes when resolving a URL, so `/\host` points at the external host
+* `host`, just like `//host`. Paths under internal prefixes such as
+* `/.well-known/` are not scheme-relative and return false.
+*/
+function isSchemeRelativePath(pth) {
+	return pth.slice(0, 2).replace(/\\/g, "/") === "//";
 }
 // node_modules/@astrojs/node/dist/standalone.js
 var hostOptions = (host) => {
@@ -1375,7 +1399,11 @@ function createServer(listener, host, port) {
 		cert: fs.readFileSync(process.env.SERVER_CERT_PATH)
 	}, listener);
 	else httpServer = http.createServer(listener);
-	enableDestroy(httpServer);
+	const connections = /* @__PURE__ */ new Set();
+	httpServer.on("connection", (socket) => {
+		connections.add(socket);
+		socket.once("close", () => connections.delete(socket));
+	});
 	const closed = new Promise((resolve, reject) => {
 		httpServer.addListener("close", resolve);
 		httpServer.addListener("error", reject);
@@ -1389,7 +1417,8 @@ function createServer(listener, host, port) {
 		},
 		async stop() {
 			await new Promise((resolve, reject) => {
-				httpServer.destroy((err) => err ? reject(err) : resolve(void 0));
+				httpServer.close((err) => err ? reject(err) : resolve(void 0));
+				for (const socket of connections) socket.destroy();
 			});
 		}
 	};
