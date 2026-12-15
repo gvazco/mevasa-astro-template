@@ -2,7 +2,7 @@ import { nullToEmptyString } from "@/helpers";
 import { defineAction } from "astro:actions";
 import { z } from "astro:schema";
 export const contact = {
-    sendEmail: defineAction({
+    sendWhatsApp: defineAction({
         accept: "form",
         input: z.object({
             name: z.preprocess(
@@ -19,28 +19,27 @@ export const contact = {
             ),
             message: z.preprocess(
                 nullToEmptyString,
-                z.string().min(15, { message: "El mensaje es requerido" }),
+                z.string().trim().min(1, { message: "El mensaje es requerido" }),
             ),
         }),
         handler: async (input) => {
-            const url = `${import.meta.env.HOME_URL}/wp-json/contact-form-7/v1/contact-forms/158/feedback`;
+            const url = new URL("https://api.whatsapp.com/send");
+            url.searchParams.set("phone", "5215582802149");
+            url.searchParams.set(
+                "text",
+                [
+                    `Nombre:\r\n${input.name}`,
+                    `Email:\r\n${input.email}`,
+                    `Asunto:\r\n${input.subject}`,
+                    `Mensaje:\r\n${input.message}`,
+                ].join("\r\n\r\n"),
+            );
 
-            const formData = new FormData();
-            formData.append("your-name", input.name);
-            formData.append("your-email", input.email);
-            formData.append("your-subject", input.subject);
-            formData.append("your-message", input.message);
-            formData.append("_wpcf7_unit_tag", "wpcf7-123")
-
-            const res = await fetch(url, {
-                method: "POST",
-                body: formData,
-            })
-            await res.json()
             return {
                 error: false,
-                message: "Tu mensaje se envió correctamente",
-            }
-        }
-    })
+                message: "Abriendo WhatsApp...",
+                url: url.toString(),
+            };
+        },
+    }),
 };
