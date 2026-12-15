@@ -1,7 +1,7 @@
 import { t as __exportAll } from "./rolldown-runtime_D3KUYPsf.mjs";
 import { D as unescapeHTML, T as addAttribute, b as maybeRenderHead, u as renderComponent, y as renderTemplate } from "./console_BfJ9G7PG.mjs";
 import { f as createAstro, i as $$Picture, p as createComponent } from "./_astro_assets_SYD-glVQ.mjs";
-import { r as $$PostLayout, t as DirectusArticlesResponseSchema } from "./types_BbS9pA24.mjs";
+import { r as $$PostLayout, t as DirectusArticlesResponseSchema } from "./types_BHZXMkMs.mjs";
 import { t as formatDate } from "./helpers_ByppY79C.mjs";
 // src/components/documentacion/PostMeta.astro
 createAstro("https://astro.build");

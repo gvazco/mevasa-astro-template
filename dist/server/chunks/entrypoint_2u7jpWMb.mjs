@@ -2,7 +2,7 @@ import * as mod from "zod/v4";
 import { n as nullToEmptyString } from "./helpers_ByppY79C.mjs";
 import { l as fetchStateSymbol } from "./server_f3zCLX0j.mjs";
 import { C as ActionCalledFromServerError, x as AstroError } from "./remote_D08uuBBw.mjs";
-import { M as createGetActionPath, i as getAction, j as createActionsProxy, t as defineAction } from "./server_B4f_UDTt.mjs";
+import { M as createGetActionPath, i as getAction, j as createActionsProxy, t as defineAction } from "./server_Jd6BV1aw.mjs";
 createGetActionPath({
 	baseUrl: "/",
 	shouldAppendTrailingSlash: true
@@ -15,29 +15,27 @@ createActionsProxy({ handleAction: async (param, path, context) => {
 	return action.bind(context)(param);
 } });
 // src/actions/index.ts
-var server = { contact: { sendEmail: defineAction({
+var server = { contact: { sendWhatsApp: defineAction({
 	accept: "form",
 	input: mod.object({
 		name: mod.preprocess(nullToEmptyString, mod.string().min(1, { message: "El nombre es requerido" })),
 		email: mod.preprocess(nullToEmptyString, mod.string().min(1, { message: "El email es requerido" }).email()),
 		subject: mod.preprocess(nullToEmptyString, mod.string().min(1, { message: "El asunto es requerido" })),
-		message: mod.preprocess(nullToEmptyString, mod.string().min(15, { message: "El mensaje es requerido" }))
+		message: mod.preprocess(nullToEmptyString, mod.string().trim().min(1, { message: "El mensaje es requerido" }))
 	}),
 	handler: async (input) => {
-		const url = `https://api-mevasa.mevasa-comercializadora.com/wp-json/contact-form-7/v1/contact-forms/158/feedback`;
-		const formData = new FormData();
-		formData.append("your-name", input.name);
-		formData.append("your-email", input.email);
-		formData.append("your-subject", input.subject);
-		formData.append("your-message", input.message);
-		formData.append("_wpcf7_unit_tag", "wpcf7-123");
-		await (await fetch(url, {
-			method: "POST",
-			body: formData
-		})).json();
+		const url = new URL("https://api.whatsapp.com/send");
+		url.searchParams.set("phone", "5215582802149");
+		url.searchParams.set("text", [
+			`Nombre:\r\n${input.name}`,
+			`Email:\r\n${input.email}`,
+			`Asunto:\r\n${input.subject}`,
+			`Mensaje:\r\n${input.message}`
+		].join("\r\n\r\n"));
 		return {
 			error: false,
-			message: "Tu mensaje se envió correctamente"
+			message: "Abriendo WhatsApp...",
+			url: url.toString()
 		};
 	}
 }) } };
