@@ -2,7 +2,7 @@ import * as mod from "zod/v4";
 import { n as nullToEmptyString } from "./helpers_ByppY79C.mjs";
 import { l as fetchStateSymbol } from "./server_f3zCLX0j.mjs";
 import { C as ActionCalledFromServerError, x as AstroError } from "./remote_D08uuBBw.mjs";
-import { M as createGetActionPath, i as getAction, j as createActionsProxy, t as defineAction } from "./server_Jd6BV1aw.mjs";
+import { M as createGetActionPath, i as getAction, j as createActionsProxy, t as defineAction } from "./server_CYW-opW9.mjs";
 createGetActionPath({
 	baseUrl: "/",
 	shouldAppendTrailingSlash: true

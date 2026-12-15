@@ -1,10 +1,10 @@
 import { t as __exportAll } from "./rolldown-runtime_D3KUYPsf.mjs";
 import { D as unescapeHTML, T as addAttribute, b as maybeRenderHead, u as renderComponent, y as renderTemplate } from "./console_BfJ9G7PG.mjs";
 import { f as createAstro, i as $$Picture, p as createComponent } from "./_astro_assets_SYD-glVQ.mjs";
-import { r as $$PostLayout, t as DirectusArticlesResponseSchema } from "./types_BHZXMkMs.mjs";
+import { r as $$PostLayout, t as DirectusArticlesResponseSchema } from "./types_C_fslmOb.mjs";
 import { t as formatDate } from "./helpers_ByppY79C.mjs";
 // src/components/documentacion/PostMeta.astro
-createAstro("https://astro.build");
+createAstro("https://mevasa-comercializadora.com");
 var $$PostMeta = createComponent(($$result, $$props, $$slots) => {
 	const Astro = $$result.createAstro($$props, $$slots);
 	Astro.self = $$PostMeta;
@@ -12,7 +12,7 @@ var $$PostMeta = createComponent(($$result, $$props, $$slots) => {
 	return renderTemplate`${maybeRenderHead($$result)}<p class="text-sm">Escrito el: <span class="text-coffee-600">${formatDate(date)}</span></p>`;
 }, "/src/components/documentacion/PostMeta.astro", void 0);
 // src/components/documentacion/PostCategories.astro
-createAstro("https://astro.build");
+createAstro("https://mevasa-comercializadora.com");
 var $$PostCategories = createComponent(($$result, $$props, $$slots) => {
 	const Astro = $$result.createAstro($$props, $$slots);
 	Astro.self = $$PostCategories;
@@ -20,7 +20,7 @@ var $$PostCategories = createComponent(($$result, $$props, $$slots) => {
 	return renderTemplate`${maybeRenderHead($$result)}<a${addAttribute(`/documentacion/categoria/${slug}`, "href")} class="inline-block py-1 px-5 bg-coffee-600 hover:bg-coffee-500 text-sm text-white mr-2 rounded">${name}</a>`;
 }, "/src/components/documentacion/PostCategories.astro", void 0);
 // src/components/documentacion/PostTags.astro
-createAstro("https://astro.build");
+createAstro("https://mevasa-comercializadora.com");
 var $$PostTags = createComponent(($$result, $$props, $$slots) => {
 	const Astro = $$result.createAstro($$props, $$slots);
 	Astro.self = $$PostTags;
@@ -34,7 +34,7 @@ var _slug__exports = /* @__PURE__ */ __exportAll({
 	prerender: () => false,
 	url: () => $$url
 });
-createAstro("https://astro.build");
+createAstro("https://mevasa-comercializadora.com");
 var $$Slug = createComponent(async ($$result, $$props, $$slots) => {
 	const Astro = $$result.createAstro($$props, $$slots);
 	Astro.self = $$Slug;

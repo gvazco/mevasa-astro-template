@@ -23,7 +23,7 @@ async function renderScript(result, id) {
 	});
 }
 // node_modules/astro/components/ClientRouter.astro
-createAstro("https://astro.build");
+createAstro("https://mevasa-comercializadora.com");
 var $$ClientRouter = createComponent(($$result, $$props, $$slots) => {
 	const Astro = $$result.createAstro($$props, $$slots);
 	Astro.self = $$ClientRouter;
@@ -88,7 +88,7 @@ var logo_default = createSvgComponent({
 	"styles": []
 });
 // src/components/ui/MainNav.astro
-createAstro("https://astro.build");
+createAstro("https://mevasa-comercializadora.com");
 var $$MainNav = createComponent(($$result, $$props, $$slots) => {
 	const Astro = $$result.createAstro($$props, $$slots);
 	Astro.self = $$MainNav;
@@ -122,7 +122,7 @@ var $$MainNav = createComponent(($$result, $$props, $$slots) => {
 	return renderTemplate`${maybeRenderHead($$result)}<nav class="flex flex-col items-center md:flex-row gap-3">${navigation.map((item) => renderTemplate`<a${addAttribute(item.href, "href")}${addAttribute(`${isActive(item.href) ? "text-yellow-400" : "text-white hover:text-yellow-400"} uppercase text-lg font-bold`, "class")}>${item.name}</a>`)}</nav>`;
 }, "/src/components/ui/MainNav.astro", void 0);
 // src/components/ui/PostHeader.astro
-createAstro("https://astro.build");
+createAstro("https://mevasa-comercializadora.com");
 var $$PostHeader = createComponent(($$result, $$props, $$slots) => {
 	const Astro = $$result.createAstro($$props, $$slots);
 	Astro.self = $$PostHeader;
@@ -130,7 +130,7 @@ var $$PostHeader = createComponent(($$result, $$props, $$slots) => {
 	return renderTemplate`${maybeRenderHead($$result)}<header class="min-h-36 relative md:pb-36"><div class="absolute inset-0 bg-center bg-cover bg-image"${addAttribute({ backgroundImage: `url(${bgImage})` }, "style")}></div><div class="absolute inset-0 bg-black/60"></div><div class="relative max-w-7xl mx-auto py-10 md:py-14 px-4 md:px-0"><div class="flex flex-col md:flex-row md:justify-between"><a href="/" class="mx-auto md:mx-0">${renderComponent($$result, "Logo", logo_default, { "class": "w-32 md:w-72" })}</a><div id="nav-menu" class="md:flex md:flex-row md:gap-3">${renderComponent($$result, "MainNav", $$MainNav, {})}</div></div><h1 class="text-2xl md:text-4xl font-black uppercase text-white text-center mt-8 md:mt-20 lg:mt-32 after:coffee-icon">${title}</h1></div></header>`;
 }, "/src/components/ui/PostHeader.astro", void 0);
 // src/components/ui/FooterBox.astro
-createAstro("https://astro.build");
+createAstro("https://mevasa-comercializadora.com");
 var $$FooterBox = createComponent(($$result, $$props, $$slots) => {
 	const Astro = $$result.createAstro($$props, $$slots);
 	Astro.self = $$FooterBox;
@@ -142,7 +142,7 @@ var $$Footer = createComponent(($$result, $$props, $$slots) => {
 	return renderTemplate`${maybeRenderHead($$result)}<footer class="bg-gray-900 pt-20"><div class="max-w-7xl mx-auto mt-10 grid grid-cols-1 lg:grid-cols-3 gap-5">${renderComponent($$result, "FooterBox", $$FooterBox, { "heading": "Dirección Fiscal" }, { "default": ($$result) => renderTemplate`<p>Ricardo Flores Magon #103</p><p>Col. Izcalli Chamapa. Naucalpan, EdoMex.</p>` })}${renderComponent($$result, "FooterBox", $$FooterBox, { "heading": "Contactanos" }, { "default": ($$result) => renderTemplate`<p>Tel. 55 8280 2149</p><a href="tel+5582802149" class="text-gray-400 hover:text-gray-300">Llama para obtener atención personalizada</a>` })}${renderComponent($$result, "FooterBox", $$FooterBox, { "heading": "Horario" }, { "default": ($$result) => renderTemplate`<p>Lun - Vie: 09:00 - 18:00</p><p>Sab: 09:00 - 15:00</p><p>Dom: Cerrado</p>` })}</div><p class="py-10 text-center text-white text-sm">Todos los derechos reservados. Mevasa Comercializadora by Techos y Mantenimientos. &copy; ${(/* @__PURE__ */ new Date()).getFullYear()}</p></footer>`;
 }, "/src/components/ui/Footer.astro", void 0);
 // src/layouts/PostLayout.astro
-createAstro("https://astro.build");
+createAstro("https://mevasa-comercializadora.com");
 var $$PostLayout = createComponent(($$result, $$props, $$slots) => {
 	const Astro = $$result.createAstro($$props, $$slots);
 	Astro.self = $$PostLayout;

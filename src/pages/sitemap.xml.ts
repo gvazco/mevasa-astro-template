@@ -43,7 +43,7 @@ function escapeXml(value: string): string {
     .replaceAll("'", '&apos;');
 }
 
-export const GET: APIRoute = async ({ url }) => {
+export const GET: APIRoute = async ({ site }) => {
   const [products, productCategories, articles, articleCategories, articleTags] =
     await Promise.all([
       fetchSlugs('products'),
@@ -72,7 +72,7 @@ export const GET: APIRoute = async ({ url }) => {
 
   const urls = paths
     .map((path) => {
-      const loc = escapeXml(new URL(path, url.origin).toString());
+      const loc = escapeXml(new URL(path, site).toString());
       return `  <url><loc>${loc}</loc></url>`;
     })
     .join('\n');

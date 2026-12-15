@@ -1,10 +1,10 @@
 import { t as __exportAll } from "./rolldown-runtime_D3KUYPsf.mjs";
 import { T as addAttribute, b as maybeRenderHead, u as renderComponent, y as renderTemplate } from "./console_BfJ9G7PG.mjs";
 import { f as createAstro, i as $$Picture, p as createComponent } from "./_astro_assets_SYD-glVQ.mjs";
-import { i as renderScript, n as DirectusProductsResponseSchema, r as $$PostLayout } from "./types_BHZXMkMs.mjs";
+import { i as renderScript, n as DirectusProductsResponseSchema, r as $$PostLayout } from "./types_C_fslmOb.mjs";
 import { t as formatDate } from "./helpers_ByppY79C.mjs";
 // src/components/products/PostMeta.astro
-createAstro("https://astro.build");
+createAstro("https://mevasa-comercializadora.com");
 var $$PostMeta = createComponent(($$result, $$props, $$slots) => {
 	const Astro = $$result.createAstro($$props, $$slots);
 	Astro.self = $$PostMeta;
@@ -12,7 +12,7 @@ var $$PostMeta = createComponent(($$result, $$props, $$slots) => {
 	return renderTemplate`${maybeRenderHead($$result)}<p class="text-sm">Actualizado el: <span class="text-yellow-900">${formatDate(date)}</span></p>`;
 }, "/src/components/products/PostMeta.astro", void 0);
 // src/components/products/PostCategories.astro
-createAstro("https://astro.build");
+createAstro("https://mevasa-comercializadora.com");
 var $$PostCategories = createComponent(($$result, $$props, $$slots) => {
 	const Astro = $$result.createAstro($$props, $$slots);
 	Astro.self = $$PostCategories;
@@ -26,7 +26,7 @@ var _slug__exports = /* @__PURE__ */ __exportAll({
 	prerender: () => false,
 	url: () => $$url
 });
-createAstro("https://astro.build");
+createAstro("https://mevasa-comercializadora.com");
 var $$Slug = createComponent(async ($$result, $$props, $$slots) => {
 	const Astro = $$result.createAstro($$props, $$slots);
 	Astro.self = $$Slug;

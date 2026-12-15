@@ -22,7 +22,7 @@ async function fetchSlugs(collection) {
 function escapeXml(value) {
 	return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll("\"", "&quot;").replaceAll("'", "&apos;");
 }
-var GET = async ({ url }) => {
+var GET = async ({ site }) => {
 	const [products, productCategories, articles, articleCategories, articleTags] = await Promise.all([
 		fetchSlugs("products"),
 		fetchSlugs("products_categories"),
@@ -40,7 +40,7 @@ ${[
 		...articleCategories.map((slug) => `/documentacion/categoria/${encodeURIComponent(slug)}`),
 		...articleTags.map((slug) => `/documentacion/etiqueta/${encodeURIComponent(slug)}`)
 	].map((path) => {
-		return `  <url><loc>${escapeXml(new URL(path, url.origin).toString())}</loc></url>`;
+		return `  <url><loc>${escapeXml(new URL(path, site).toString())}</loc></url>`;
 	}).join("\n")}
 </urlset>`;
 	return new Response(xml, { headers: {

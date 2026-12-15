@@ -6,6 +6,7 @@ import node from "@astrojs/node";
 
 // https://astro.build/config
 export default defineConfig({
+  site: "https://mevasa-comercializadora.com",
   integrations: [react()],
   adapter: node({
     mode: "standalone",
