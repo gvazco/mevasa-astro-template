@@ -30,7 +30,10 @@ const { data: categories } = newCatData;
           </a>
           <div class="px-4 pb-3">
             <div>
-              <a href={`/catalogo/categoria/${cat.slug}`}>
+              <a
+                href={`/catalogo/categoria/${cat.slug}`}
+                aria-label={`Ir a la categoría ${cat.name}`}
+              >
                 <h3 class="text-lg font-extrabold uppercase leading-tight tracking-tight text-yellow-500">
                   {cat.name}
                 </h3>
@@ -45,17 +48,22 @@ const { data: categories } = newCatData;
       ))}
 
       <div class="relative bg-white border rounded-lg shadow-md hover:bg-gray-800 bg-gray-900 dark:bg-gray-900 transform transition duration-500 hover:scale-105">
-        <a href={`/catalogo`}>
+        <a href={`/catalogo`} aria-label={`Ir al catálogo completo`}>
           <div class="p-2 flex justify-center">
-            <img class="rounded-md" src={Aislantes.src} loading="lazy" />
+            <img
+              class="rounded-md"
+              src={Aislantes.src}
+              loading="lazy"
+              alt="Catálogo completo"
+            />
           </div>
         </a>
         <div class="px-4 pb-3">
           <div>
             <a href={`/catalogo`}>
-              <h5 class="text-lg font-extrabold uppercase leading-tight tracking-tight text-yellow-500">
+              <h3 class="text-lg font-extrabold uppercase leading-tight tracking-tight text-yellow-500">
                 Todos los productos
-              </h5>
+              </h3>
             </a>
 
             <p class="antialiased font-medium text-gray-400 dark:text-gray-400 text-gray-700 text-balance text-sm line-clamp-3">
