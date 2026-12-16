@@ -1,6 +1,6 @@
 ---
-import Logo from "@/assets/logo.svg";
-import MainNav from "./MainNav.astro";
+import Logo from '@/assets/logo.svg';
+import MainNav from './MainNav.astro';
 
 interface Props {
   bgImage: string;
@@ -14,13 +14,12 @@ const { bgImage, title } = Astro.props;
   <div
     class="absolute inset-0 bg-center bg-cover bg-image"
     style={{ backgroundImage: `url(${bgImage})` }}
-  >
-  </div>
+  ></div>
   <div class="absolute inset-0 bg-black/60"></div>
 
   <div class="relative max-w-7xl mx-auto py-10 md:py-14 px-4 md:px-0">
     <div class="flex flex-col md:flex-row md:justify-between">
-      <a href="/" class="mx-auto md:mx-0">
+      <a href="/" class="mx-auto md:mx-0" aria-label="Ir a la página principal">
         <Logo class="w-32 md:w-72" />
       </a>
       <div id="nav-menu" class="md:flex md:flex-row md:gap-3">
@@ -28,9 +27,7 @@ const { bgImage, title } = Astro.props;
       </div>
     </div>
 
-    <h1
-      class="text-2xl md:text-4xl font-black uppercase text-white text-center mt-8 md:mt-20 lg:mt-32 after:coffee-icon"
-    >
+    <h1 class="text-2xl md:text-4xl font-black uppercase text-white text-center mt-8 md:mt-20 lg:mt-32 after:coffee-icon">
       {title}
     </h1>
   </div>
