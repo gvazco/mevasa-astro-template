@@ -121,7 +121,11 @@ const frameCount = 150;
       </div>
     </section>
 
-    <main class="moto-content bg-white mt-32 md:mt-48 p-8 md:p-10 max-w-7xl mx-auto relative">
+    <main
+      class="moto-content bg-white mt-32 md:mt-48 p-8 md:p-10 max-w-7xl mx-auto relative z-10"
+      data-aos="zoom-in-up"
+      data-aos-duration="2000"
+    >
       <div transition:animate={slide({ duration: '1s' })}>
         <h2 class="text-gray-900 font-black text-center text-2xl md:text-4xl pb-10 md:px-8 uppercase">
           {subtitle}
@@ -205,12 +209,54 @@ const frameCount = 150;
         }
 
         let currentFrame = 0;
+        const isMobileFrameSet =
+          window.matchMedia('(max-width: 47.999rem)').matches ||
+          window.matchMedia('(pointer: coarse)').matches;
+        const frameDirectory = isMobileFrameSet
+          ? '/moto-scroll/mobile/frames'
+          : '/moto-scroll/frames';
+        const frameCache = new Map<string, HTMLImageElement>();
+        let lastFrameUpdate = 0;
         let isNavVisible = false;
         let isRightLabelVisible = false;
         let isLeftLabelVisible = false;
         let isTitleVisible = false;
         let animationFrame: number | undefined;
         let slowScrollFrame: number | undefined;
+
+        function frameUrl(frame: number) {
+          return `${frameDirectory}/${String(frame + 1).padStart(4, '0')}.webp`;
+        }
+
+        function preloadFrame(frame: number) {
+          const frameIndex = Math.max(0, Math.min(frameCount - 1, frame));
+          const src = frameUrl(frameIndex);
+          if (frameCache.has(src)) return;
+
+          const image = new Image();
+          frameCache.set(src, image);
+          image.src = src;
+        }
+
+        function showFrame(frame: number) {
+          const src = frameUrl(frame);
+          const cachedImage = frameCache.get(src);
+
+          if (cachedImage?.complete) {
+            activeFrameImage.src = src;
+          } else {
+            preloadFrame(frame);
+            activeFrameImage.src = src;
+          }
+
+          for (
+            let nearby = Math.max(0, frame - 6);
+            nearby <= Math.min(frameCount - 1, frame + 6);
+            nearby += 1
+          ) {
+            preloadFrame(nearby);
+          }
+        }
 
         function cancelSlowScroll() {
           if (slowScrollFrame !== undefined) {
@@ -231,19 +277,18 @@ const frameCount = 150;
           const targetPosition =
             mainContent.getBoundingClientRect().top + window.scrollY;
           const distance = Math.abs(targetPosition - startPosition);
-          const duration = Math.min(12000, Math.max(7000, distance * 5));
+          const desktop = window.matchMedia('(min-width: 48rem)').matches;
+          const duration = desktop
+            ? Math.min(16000, Math.max(9000, distance * 7))
+            : Math.min(12000, Math.max(7000, distance * 5));
           const startTime = performance.now();
 
           function runSlowScroll(time: number) {
             const progress = Math.min(1, (time - startTime) / duration);
-            const eased =
-              progress < 0.5
-                ? 2 * progress * progress
-                : 1 - Math.pow(-2 * progress + 2, 2) / 2;
 
             window.scrollTo(
               0,
-              startPosition + (targetPosition - startPosition) * eased
+              startPosition + (targetPosition - startPosition) * progress
             );
 
             if (progress < 1) {
@@ -284,6 +329,12 @@ const frameCount = 150;
 
         function updateFrame() {
           animationFrame = undefined;
+
+          if (Date.now() - lastFrameUpdate < 16) {
+            animationFrame = window.requestAnimationFrame(updateFrame);
+            return;
+          }
+          lastFrameUpdate = Date.now();
 
           const trackStart =
             scrollTrack.getBoundingClientRect().top + window.scrollY;
@@ -344,7 +395,7 @@ const frameCount = 150;
 
           if (nextFrame !== currentFrame) {
             currentFrame = nextFrame;
-            activeFrameImage.src = `/moto-scroll/frames/${String(currentFrame + 1).padStart(4, '0')}.webp`;
+            showFrame(currentFrame);
           }
         }
 
@@ -365,6 +416,7 @@ const frameCount = 150;
         stickyMenuToggle.addEventListener('click', onMenuToggle);
         nextScrollButton.addEventListener('click', onNextClick);
         document.addEventListener('keydown', onKeydown);
+        showFrame(0);
         updateFrame();
 
         removeScrollAnimation = () => {
