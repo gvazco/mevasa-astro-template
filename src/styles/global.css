@@ -304,51 +304,100 @@ audio {
 
 .moto-scroll {
   --moto-stage-height: 50dvh;
-  height: 150dvh;
+  height: 300dvh;
   position: relative;
+}
+
+.moto-scroll__next {
+  position: absolute;
+  z-index: 40;
+  top: 0;
+  left: 50%;
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  border: 2px solid rgb(255 255 255 / 88%);
+  border-radius: 50%;
+  background: rgb(17 24 39 / 92%);
+  color: white;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 24%);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.moto-scroll__next svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.moto-scroll__next:hover {
+  background: #b66b29;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 30%);
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.moto-scroll__next:focus-visible {
+  outline: 3px solid #dfbb6a;
+  outline-offset: 4px;
 }
 
 @media (min-width: 48rem) {
   .moto-scroll {
     --moto-stage-height: min(70dvh, 640px);
   }
-
-  .moto-scroll__stage {
-    padding-top: 5.5rem;
-  }
-
-  .moto-scroll__artwork {
-    width: min(100vw, calc(var(--moto-stage-height) - 5.5rem), 800px);
-  }
 }
 
 .moto-scroll__stage {
-  position: sticky;
-  top: 10dvh;
+  position: fixed;
+  inset: 0;
   display: grid;
-  height: var(--moto-stage-height);
+  height: 100dvh;
   box-sizing: border-box;
-  padding-top: 4.5rem;
   place-items: center;
   overflow: hidden;
+  z-index: 20;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity 180ms ease,
+    visibility 180ms;
+}
+
+.moto-scroll__stage.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.moto-content {
+  z-index: 30;
 }
 
 .moto-scroll__artwork {
   position: relative;
-  width: min(100vw, calc(var(--moto-stage-height) - 4.5rem), 800px);
+  width: min(100vw, 800px);
   aspect-ratio: 1;
 }
 
 .moto-scroll__title {
   position: absolute;
   z-index: 3;
-  top: 3rem;
+  top: 8dvh;
   left: 50%;
   width: max-content;
   max-width: calc(100% - 2rem);
   margin: 0;
   color: white;
-  font-size: clamp(1.25rem, 3vw, 2.25rem);
   font-weight: 900;
   line-height: 1.1;
   text-align: center;
@@ -370,13 +419,11 @@ audio {
 }
 
 .moto-scroll__frame {
-  --frame-offset-y: 0px;
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  transform: translateY(var(--frame-offset-y));
 }
 
 .moto-scroll__label {
