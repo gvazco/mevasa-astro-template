@@ -10,7 +10,7 @@ interface Props {
 const { bgImage, title } = Astro.props;
 ---
 
-<header class="min-h-36 relative md:pb-36 h-[calc(100dvh-5rem)] md:h-[calc(100dvh-9rem)] lg:h-[calc(100dvh-10rem)]">
+<header class="min-h-36 relative md:pb-36 md:h-[calc(100dvh-9rem)] lg:h-[calc(100dvh-10rem)]">
   <div
     class="absolute inset-0 bg-center bg-cover bg-image"
     style={{ backgroundImage: `url(${bgImage})` }}
