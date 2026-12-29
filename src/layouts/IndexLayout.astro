@@ -39,7 +39,7 @@ const frameCount = 150;
     <ClientRouter />
   </head>
 
-  <body class="bg-gradient-to-b from-gray-600 to-gray-400">
+  <body class="bg-gray-300">
     <Header
       title={title}
       bgImage={bgImage}
@@ -70,12 +70,27 @@ const frameCount = 150;
     </div>
 
     <section
-      class="moto-scroll bg-gradient-to-b from-gray-800 to-gray-500"
+      class="moto-scroll bg-gradient-to-b from-gray-800 to-gray-300"
       data-moto-track
       aria-label="Animación de portada"
     >
-      <div class="moto-scroll__stage" data-moto-stage>
-        <h2 class="moto-scroll__title" data-moto-title aria-hidden="true" inert>
+      <button
+        class="moto-scroll__next"
+        data-moto-next
+        type="button"
+        aria-label="Ver toda la animación hasta el contenido"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 5v14M6 13l6 6 6-6" />
+        </svg>
+      </button>
+      <div class="moto-scroll__stage mt-10" data-moto-stage>
+        <h2
+          class="moto-scroll__title font-black text-center text-3xl md:text-4xl pb-10 md:px-8 uppercase"
+          data-moto-title
+          aria-hidden="true"
+          inert
+        >
           Conoce Glamet de Metecno
         </h2>
         <div class="moto-scroll__artwork">
@@ -106,7 +121,7 @@ const frameCount = 150;
       </div>
     </section>
 
-    <main class="bg-white bottom-48 p-8 md:p-10 max-w-7xl mx-auto relative">
+    <main class="moto-content bg-white mt-32 md:mt-48 p-8 md:p-10 max-w-7xl mx-auto relative">
       <div transition:animate={slide({ duration: '1s' })}>
         <h2 class="text-gray-900 font-black text-center text-2xl md:text-4xl pb-10 md:px-8 uppercase">
           {subtitle}
@@ -132,40 +147,6 @@ const frameCount = 150;
     </script>
 
     <script>
-      // Zero-based frame indices and alpha-content centers on the 960px canvas.
-      const artworkCenterSamples = [
-        { frame: 0, centerY: 318 },
-        { frame: 5, centerY: 384.5 },
-        { frame: 10, centerY: 412.5 },
-        { frame: 15, centerY: 402 },
-        { frame: 20, centerY: 392.5 },
-        { frame: 25, centerY: 387 },
-        { frame: 30, centerY: 387 },
-        { frame: 35, centerY: 423.5 },
-        { frame: 40, centerY: 450 },
-        { frame: 45, centerY: 434 },
-        { frame: 50, centerY: 400.5 },
-        { frame: 55, centerY: 392.5 },
-        { frame: 60, centerY: 427.5 },
-        { frame: 65, centerY: 471 },
-        { frame: 70, centerY: 488.5 },
-        { frame: 75, centerY: 487 },
-        { frame: 80, centerY: 486.5 },
-        { frame: 85, centerY: 486.5 },
-        { frame: 90, centerY: 488.5 },
-        { frame: 95, centerY: 513.5 },
-        { frame: 100, centerY: 599.5 },
-        { frame: 105, centerY: 663.5 },
-        { frame: 110, centerY: 653 },
-        { frame: 115, centerY: 625.5 },
-        { frame: 120, centerY: 614 },
-        { frame: 125, centerY: 603 },
-        { frame: 130, centerY: 605 },
-        { frame: 135, centerY: 632 },
-        { frame: 140, centerY: 690.5 },
-        { frame: 145, centerY: 736.5 },
-        { frame: 149, centerY: 754 },
-      ];
       let removeScrollAnimation: (() => void) | undefined;
 
       function initializeScrollAnimation() {
@@ -187,6 +168,10 @@ const frameCount = 150;
         const menuToggle = document.querySelector<HTMLButtonElement>(
           '[data-scroll-nav-toggle]'
         );
+        const nextButton =
+          document.querySelector<HTMLButtonElement>('[data-moto-next]');
+        const contentMain =
+          document.querySelector<HTMLElement>('main.moto-content');
 
         if (
           !track ||
@@ -195,6 +180,8 @@ const frameCount = 150;
           !rightArtworkLabel ||
           !leftArtworkLabel ||
           !title ||
+          !nextButton ||
+          !contentMain ||
           !scrollNav ||
           !menuToggle
         ) {
@@ -210,6 +197,8 @@ const frameCount = 150;
         const animationTitle = title;
         const stickyNav = scrollNav;
         const stickyMenuToggle = menuToggle;
+        const nextScrollButton = nextButton;
+        const mainContent = contentMain;
         const frameCount = Number(activeFrameImage.dataset.frameCount);
         if (!Number.isSafeInteger(frameCount) || frameCount < 1) {
           throw new Error('Motorcycle scroll frame count is invalid.');
@@ -221,6 +210,51 @@ const frameCount = 150;
         let isLeftLabelVisible = false;
         let isTitleVisible = false;
         let animationFrame: number | undefined;
+        let slowScrollFrame: number | undefined;
+
+        function cancelSlowScroll() {
+          if (slowScrollFrame !== undefined) {
+            window.cancelAnimationFrame(slowScrollFrame);
+            slowScrollFrame = undefined;
+          }
+        }
+
+        function onNextClick() {
+          cancelSlowScroll();
+
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            mainContent.scrollIntoView({ block: 'start' });
+            return;
+          }
+
+          const startPosition = window.scrollY;
+          const targetPosition =
+            mainContent.getBoundingClientRect().top + window.scrollY;
+          const distance = Math.abs(targetPosition - startPosition);
+          const duration = Math.min(12000, Math.max(7000, distance * 5));
+          const startTime = performance.now();
+
+          function runSlowScroll(time: number) {
+            const progress = Math.min(1, (time - startTime) / duration);
+            const eased =
+              progress < 0.5
+                ? 2 * progress * progress
+                : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+
+            window.scrollTo(
+              0,
+              startPosition + (targetPosition - startPosition) * eased
+            );
+
+            if (progress < 1) {
+              slowScrollFrame = window.requestAnimationFrame(runSlowScroll);
+            } else {
+              slowScrollFrame = undefined;
+            }
+          }
+
+          slowScrollFrame = window.requestAnimationFrame(runSlowScroll);
+        }
 
         function setMenuOpen(isOpen: boolean) {
           stickyNav.classList.toggle('is-menu-open', isOpen);
@@ -238,6 +272,7 @@ const frameCount = 150;
         }
 
         function onKeydown(event: KeyboardEvent) {
+          cancelSlowScroll();
           if (
             event.key === 'Escape' &&
             stickyMenuToggle.getAttribute('aria-expanded') === 'true'
@@ -252,10 +287,7 @@ const frameCount = 150;
 
           const trackStart =
             scrollTrack.getBoundingClientRect().top + window.scrollY;
-          const stickyTop =
-            Number.parseFloat(getComputedStyle(stickyStage).top) || 0;
-          const scrollDistance =
-            scrollTrack.offsetHeight - stickyStage.offsetHeight - stickyTop;
+          const scrollDistance = scrollTrack.offsetHeight - window.innerHeight;
           const scrollFraction =
             scrollDistance > 0
               ? Math.min(
@@ -263,18 +295,19 @@ const frameCount = 150;
                   Math.max(0, (window.scrollY - trackStart) / scrollDistance)
                 )
               : 0;
-          const nextFrame = Math.round(scrollFraction * (frameCount - 1));
-          const navVisible = scrollDistance > 0 && window.scrollY >= trackStart;
+          const nextFrame = Math.floor(scrollFraction * (frameCount - 1));
+          const stageVisible =
+            window.scrollY >= trackStart && nextFrame < frameCount - 1;
+          const navVisible = stageVisible;
           const rightLabelVisible =
-            scrollDistance > 0 &&
-            scrollFraction >= 0.04 &&
-            scrollFraction < 0.98;
+            stageVisible && scrollFraction >= 0.04 && scrollFraction < 0.98;
           const leftLabelVisible =
-            scrollDistance > 0 &&
-            scrollFraction >= 0.12 &&
-            scrollFraction < 0.94;
+            stageVisible && scrollFraction >= 0.12 && scrollFraction < 0.94;
           const titleVisible =
-            scrollDistance > 0 && scrollFraction >= 0 && scrollFraction < 1.08;
+            stageVisible && scrollFraction >= 0 && scrollFraction < 1.08;
+
+          stickyStage.classList.toggle('is-visible', stageVisible);
+          stickyStage.setAttribute('aria-hidden', String(!stageVisible));
 
           if (titleVisible !== isTitleVisible) {
             isTitleVisible = titleVisible;
@@ -313,23 +346,6 @@ const frameCount = 150;
             currentFrame = nextFrame;
             activeFrameImage.src = `/moto-scroll/frames/${String(currentFrame + 1).padStart(4, '0')}.webp`;
           }
-
-          const sampleIndex = Math.min(
-            Math.floor(currentFrame / 5),
-            artworkCenterSamples.length - 2
-          );
-          const from = artworkCenterSamples[sampleIndex];
-          const to = artworkCenterSamples[sampleIndex + 1];
-          const sampleProgress =
-            (currentFrame - from.frame) / (to.frame - from.frame);
-          const artworkCenterY =
-            from.centerY + (to.centerY - from.centerY) * sampleProgress;
-          const imageScale = activeFrameImage.offsetWidth / 960;
-          const verticalOffset = (480 - artworkCenterY) * imageScale;
-          activeFrameImage.style.setProperty(
-            '--frame-offset-y',
-            `${verticalOffset}px`
-          );
         }
 
         function scheduleFrameUpdate() {
@@ -342,14 +358,23 @@ const frameCount = 150;
           passive: true,
         });
         window.addEventListener('resize', scheduleFrameUpdate);
+        window.addEventListener('wheel', cancelSlowScroll, { passive: true });
+        window.addEventListener('touchstart', cancelSlowScroll, {
+          passive: true,
+        });
         stickyMenuToggle.addEventListener('click', onMenuToggle);
+        nextScrollButton.addEventListener('click', onNextClick);
         document.addEventListener('keydown', onKeydown);
         updateFrame();
 
         removeScrollAnimation = () => {
           window.removeEventListener('scroll', scheduleFrameUpdate);
           window.removeEventListener('resize', scheduleFrameUpdate);
+          window.removeEventListener('wheel', cancelSlowScroll);
+          window.removeEventListener('touchstart', cancelSlowScroll);
           stickyMenuToggle.removeEventListener('click', onMenuToggle);
+          nextScrollButton.removeEventListener('click', onNextClick);
+          cancelSlowScroll();
           document.removeEventListener('keydown', onKeydown);
           if (animationFrame !== undefined) {
             window.cancelAnimationFrame(animationFrame);

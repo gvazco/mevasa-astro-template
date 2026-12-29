@@ -10,7 +10,7 @@ interface Props {
 const { bgImage, title } = Astro.props;
 ---
 
-<header class="min-h-36 relative md:pb-36">
+<header class="min-h-36 relative md:pb-36 h-[calc(100dvh-5rem)] md:h-[calc(100dvh-9rem)] lg:h-[calc(100dvh-10rem)]">
   <div
     class="absolute inset-0 bg-center bg-cover bg-image"
     style={{ backgroundImage: `url(${bgImage})` }}
@@ -20,14 +20,14 @@ const { bgImage, title } = Astro.props;
   <div class="relative max-w-7xl mx-auto py-10 md:py-14 px-4 md:px-0">
     <div class="flex flex-col md:flex-row md:justify-between">
       <a href="/" class="mx-auto md:mx-0" aria-label="Ir a la página principal">
-        <Logo class="w-32 md:w-72" />
+        <Logo class="w-36 md:w-72" />
       </a>
       <div id="nav-menu" class="md:flex md:flex-row md:gap-3">
         <MainNav />
       </div>
     </div>
 
-    <h1 class="text-2xl md:text-5xl font-black uppercase text-white text-center mt-8 md:mt-20 lg:mt-32 mb-8 after:coffee-icon">
+    <h1 class="text-4xl md:text-5xl font-black uppercase text-white text-center mt-8 md:mt-20 lg:mt-32 mb-8 after:coffee-icon">
       {title}
     </h1>
   </div>
