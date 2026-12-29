@@ -1,5 +1,5 @@
 ---
-import Layout from '@/layouts/Layout.astro';
+import IndexLayout from '@/layouts/IndexLayout.astro';
 import SalesGrid from '@/components/ui/SalesGrid.astro';
 import CtaAction from '@/components/ui/CtaAction.astro';
 
@@ -12,10 +12,12 @@ const { data: pageIndex } = newData;
 const publicAssetsUrl = import.meta.env.PUBLIC_ASSETS;
 ---
 
-<Layout
+<IndexLayout
   title="Especialistas en lámina de acero"
-  subtitle={pageIndex[0]?.subtitle ||
-    'Tu proveedor confiable de lámina de acero y accesorios'}
+  subtitle={
+    pageIndex[0]?.subtitle ||
+    'Tu proveedor confiable de lámina de acero y accesorios'
+  }
   bgImage={`${publicAssetsUrl}/${pageIndex[0]?.cover_image}`}
 >
   <div
@@ -24,4 +26,4 @@ const publicAssetsUrl = import.meta.env.PUBLIC_ASSETS;
   />
   <SalesGrid />
   <CtaAction />
-</Layout>
+</IndexLayout>

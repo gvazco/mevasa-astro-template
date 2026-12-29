@@ -1,0 +1,367 @@
+---
+import { ClientRouter, fade, slide } from 'astro:transitions';
+import '@/styles/global.css';
+import Header from '@/components/ui/Header.astro';
+import Footer from '@/components/ui/Footer.astro';
+import Logo from '@/assets/logo.svg';
+import MainNav from '@/components/ui/MainNav.astro';
+
+interface Props {
+  title: string;
+  subtitle: string;
+  bgImage: string;
+}
+
+const { title, subtitle, bgImage } = Astro.props;
+const description =
+  'Mevasa Comercializadora se especializa en la venta de lámina de acero, accesorios de fijación, montaje, sellos, aislantes, molduras, herramientas y productos ferreteros.';
+const frameCount = 150;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} - Mevasa Comercializadora</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/fijacion.webp" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=PT+Sans:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <ClientRouter />
+  </head>
+
+  <body class="bg-gradient-to-b from-gray-600 to-gray-400">
+    <Header
+      title={title}
+      bgImage={bgImage}
+      transition:animate={fade({ duration: '.5s' })}
+    />
+
+    <div class="scroll-nav" data-scroll-nav aria-hidden="true" inert>
+      <div class="scroll-nav__inner">
+        <a href="/" aria-label="Mevasa Comercializadora, inicio">
+          <Logo class="block h-auto w-36" />
+        </a>
+        <button
+          class="scroll-nav__toggle"
+          data-scroll-nav-toggle
+          type="button"
+          aria-label="Abrir menú"
+          aria-controls="scroll-nav-menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div class="scroll-nav__menu" id="scroll-nav-menu">
+          <MainNav />
+        </div>
+      </div>
+    </div>
+
+    <section
+      class="moto-scroll bg-gradient-to-b from-gray-800 to-gray-500"
+      data-moto-track
+      aria-label="Animación de portada"
+    >
+      <div class="moto-scroll__stage" data-moto-stage>
+        <h2 class="moto-scroll__title" data-moto-title aria-hidden="true" inert>
+          Conoce Glamet de Metecno
+        </h2>
+        <div class="moto-scroll__artwork">
+          <img
+            class="moto-scroll__frame"
+            data-moto-frame
+            data-frame-count={frameCount}
+            src="/moto-scroll/frames/0001.webp"
+            alt="Secuencia de una lámina en movimiento"
+          />
+          <p
+            class="moto-scroll__label moto-scroll__label--right"
+            data-moto-label-right
+            aria-hidden="true"
+            inert
+          >
+            Lámina tipo sándwich
+          </p>
+          <p
+            class="moto-scroll__label moto-scroll__label--left"
+            data-moto-label-left
+            aria-hidden="true"
+            inert
+          >
+            Aislante térmico y acústico
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <main class="bg-white bottom-48 p-8 md:p-10 max-w-7xl mx-auto relative">
+      <div transition:animate={slide({ duration: '1s' })}>
+        <h2 class="text-gray-900 font-black text-center text-2xl md:text-4xl pb-10 md:px-8 uppercase">
+          {subtitle}
+        </h2>
+        <slot />
+      </div>
+    </main>
+
+    <slot name="after-main-content" />
+
+    <Footer />
+
+    <script>
+      import AOS from 'aos';
+      document.addEventListener('astro:page-load', () => {
+        if (typeof AOS !== 'undefined') {
+          AOS.init({
+            easing: 'ease',
+            duration: 1800,
+          });
+        }
+      });
+    </script>
+
+    <script>
+      // Zero-based frame indices and alpha-content centers on the 960px canvas.
+      const artworkCenterSamples = [
+        { frame: 0, centerY: 318 },
+        { frame: 5, centerY: 384.5 },
+        { frame: 10, centerY: 412.5 },
+        { frame: 15, centerY: 402 },
+        { frame: 20, centerY: 392.5 },
+        { frame: 25, centerY: 387 },
+        { frame: 30, centerY: 387 },
+        { frame: 35, centerY: 423.5 },
+        { frame: 40, centerY: 450 },
+        { frame: 45, centerY: 434 },
+        { frame: 50, centerY: 400.5 },
+        { frame: 55, centerY: 392.5 },
+        { frame: 60, centerY: 427.5 },
+        { frame: 65, centerY: 471 },
+        { frame: 70, centerY: 488.5 },
+        { frame: 75, centerY: 487 },
+        { frame: 80, centerY: 486.5 },
+        { frame: 85, centerY: 486.5 },
+        { frame: 90, centerY: 488.5 },
+        { frame: 95, centerY: 513.5 },
+        { frame: 100, centerY: 599.5 },
+        { frame: 105, centerY: 663.5 },
+        { frame: 110, centerY: 653 },
+        { frame: 115, centerY: 625.5 },
+        { frame: 120, centerY: 614 },
+        { frame: 125, centerY: 603 },
+        { frame: 130, centerY: 605 },
+        { frame: 135, centerY: 632 },
+        { frame: 140, centerY: 690.5 },
+        { frame: 145, centerY: 736.5 },
+        { frame: 149, centerY: 754 },
+      ];
+      let removeScrollAnimation: (() => void) | undefined;
+
+      function initializeScrollAnimation() {
+        removeScrollAnimation?.();
+
+        const track = document.querySelector<HTMLElement>('[data-moto-track]');
+        const stage = document.querySelector<HTMLElement>('[data-moto-stage]');
+        const frameImage =
+          document.querySelector<HTMLImageElement>('[data-moto-frame]');
+        const rightArtworkLabel = document.querySelector<HTMLElement>(
+          '[data-moto-label-right]'
+        );
+        const leftArtworkLabel = document.querySelector<HTMLElement>(
+          '[data-moto-label-left]'
+        );
+        const title = document.querySelector<HTMLElement>('[data-moto-title]');
+        const scrollNav =
+          document.querySelector<HTMLElement>('[data-scroll-nav]');
+        const menuToggle = document.querySelector<HTMLButtonElement>(
+          '[data-scroll-nav-toggle]'
+        );
+
+        if (
+          !track ||
+          !stage ||
+          !frameImage ||
+          !rightArtworkLabel ||
+          !leftArtworkLabel ||
+          !title ||
+          !scrollNav ||
+          !menuToggle
+        ) {
+          removeScrollAnimation = undefined;
+          return;
+        }
+
+        const scrollTrack = track;
+        const stickyStage = stage;
+        const activeFrameImage = frameImage;
+        const rightLabel = rightArtworkLabel;
+        const leftLabel = leftArtworkLabel;
+        const animationTitle = title;
+        const stickyNav = scrollNav;
+        const stickyMenuToggle = menuToggle;
+        const frameCount = Number(activeFrameImage.dataset.frameCount);
+        if (!Number.isSafeInteger(frameCount) || frameCount < 1) {
+          throw new Error('Motorcycle scroll frame count is invalid.');
+        }
+
+        let currentFrame = 0;
+        let isNavVisible = false;
+        let isRightLabelVisible = false;
+        let isLeftLabelVisible = false;
+        let isTitleVisible = false;
+        let animationFrame: number | undefined;
+
+        function setMenuOpen(isOpen: boolean) {
+          stickyNav.classList.toggle('is-menu-open', isOpen);
+          stickyMenuToggle.setAttribute('aria-expanded', String(isOpen));
+          stickyMenuToggle.setAttribute(
+            'aria-label',
+            isOpen ? 'Cerrar menú' : 'Abrir menú'
+          );
+        }
+
+        function onMenuToggle() {
+          setMenuOpen(
+            stickyMenuToggle.getAttribute('aria-expanded') !== 'true'
+          );
+        }
+
+        function onKeydown(event: KeyboardEvent) {
+          if (
+            event.key === 'Escape' &&
+            stickyMenuToggle.getAttribute('aria-expanded') === 'true'
+          ) {
+            setMenuOpen(false);
+            stickyMenuToggle.focus();
+          }
+        }
+
+        function updateFrame() {
+          animationFrame = undefined;
+
+          const trackStart =
+            scrollTrack.getBoundingClientRect().top + window.scrollY;
+          const stickyTop =
+            Number.parseFloat(getComputedStyle(stickyStage).top) || 0;
+          const scrollDistance =
+            scrollTrack.offsetHeight - stickyStage.offsetHeight - stickyTop;
+          const scrollFraction =
+            scrollDistance > 0
+              ? Math.min(
+                  1,
+                  Math.max(0, (window.scrollY - trackStart) / scrollDistance)
+                )
+              : 0;
+          const nextFrame = Math.round(scrollFraction * (frameCount - 1));
+          const navVisible = scrollDistance > 0 && window.scrollY >= trackStart;
+          const rightLabelVisible =
+            scrollDistance > 0 &&
+            scrollFraction >= 0.04 &&
+            scrollFraction < 0.98;
+          const leftLabelVisible =
+            scrollDistance > 0 &&
+            scrollFraction >= 0.12 &&
+            scrollFraction < 0.94;
+          const titleVisible =
+            scrollDistance > 0 && scrollFraction >= 0 && scrollFraction < 1.08;
+
+          if (titleVisible !== isTitleVisible) {
+            isTitleVisible = titleVisible;
+            animationTitle.classList.toggle('is-visible', isTitleVisible);
+            animationTitle.setAttribute('aria-hidden', String(!isTitleVisible));
+            animationTitle.inert = !isTitleVisible;
+          }
+
+          if (rightLabelVisible !== isRightLabelVisible) {
+            isRightLabelVisible = rightLabelVisible;
+            rightLabel.classList.toggle('is-visible', isRightLabelVisible);
+            rightLabel.setAttribute(
+              'aria-hidden',
+              String(!isRightLabelVisible)
+            );
+            rightLabel.inert = !isRightLabelVisible;
+          }
+
+          if (leftLabelVisible !== isLeftLabelVisible) {
+            isLeftLabelVisible = leftLabelVisible;
+            leftLabel.classList.toggle('is-visible', isLeftLabelVisible);
+            leftLabel.setAttribute('aria-hidden', String(!isLeftLabelVisible));
+            leftLabel.inert = !isLeftLabelVisible;
+          }
+
+          if (navVisible !== isNavVisible) {
+            isNavVisible = navVisible;
+            stickyNav.classList.toggle('is-visible', isNavVisible);
+            stickyNav.setAttribute('aria-hidden', String(!isNavVisible));
+            stickyNav.inert = !isNavVisible;
+
+            if (!isNavVisible) setMenuOpen(false);
+          }
+
+          if (nextFrame !== currentFrame) {
+            currentFrame = nextFrame;
+            activeFrameImage.src = `/moto-scroll/frames/${String(currentFrame + 1).padStart(4, '0')}.webp`;
+          }
+
+          const sampleIndex = Math.min(
+            Math.floor(currentFrame / 5),
+            artworkCenterSamples.length - 2
+          );
+          const from = artworkCenterSamples[sampleIndex];
+          const to = artworkCenterSamples[sampleIndex + 1];
+          const sampleProgress =
+            (currentFrame - from.frame) / (to.frame - from.frame);
+          const artworkCenterY =
+            from.centerY + (to.centerY - from.centerY) * sampleProgress;
+          const imageScale = activeFrameImage.offsetWidth / 960;
+          const verticalOffset = (480 - artworkCenterY) * imageScale;
+          activeFrameImage.style.setProperty(
+            '--frame-offset-y',
+            `${verticalOffset}px`
+          );
+        }
+
+        function scheduleFrameUpdate() {
+          if (animationFrame === undefined) {
+            animationFrame = window.requestAnimationFrame(updateFrame);
+          }
+        }
+
+        window.addEventListener('scroll', scheduleFrameUpdate, {
+          passive: true,
+        });
+        window.addEventListener('resize', scheduleFrameUpdate);
+        stickyMenuToggle.addEventListener('click', onMenuToggle);
+        document.addEventListener('keydown', onKeydown);
+        updateFrame();
+
+        removeScrollAnimation = () => {
+          window.removeEventListener('scroll', scheduleFrameUpdate);
+          window.removeEventListener('resize', scheduleFrameUpdate);
+          stickyMenuToggle.removeEventListener('click', onMenuToggle);
+          document.removeEventListener('keydown', onKeydown);
+          if (animationFrame !== undefined) {
+            window.cancelAnimationFrame(animationFrame);
+          }
+        };
+      }
+
+      document.addEventListener('astro:page-load', initializeScrollAnimation);
+      document.addEventListener('astro:before-swap', () => {
+        removeScrollAnimation?.();
+        removeScrollAnimation = undefined;
+      });
+    </script>
+  </body>
+</html>
